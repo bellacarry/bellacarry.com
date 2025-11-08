@@ -1,0 +1,250 @@
+// bellacarry.com - Luxury & Elegant single-file React component
+// TailwindCSS required in the project; lucide-react and framer-motion are used for icons/animation
+// Design: Luxury & Elegant — cream background, deep navy accents, subtle gold details.
+
+import React from "react";
+import { Mail, Phone, ShoppingBag, Heart } from "lucide-react";
+import { motion } from "framer-motion";
+
+const products = [
+  {
+    id: 1,
+    name: "The Bella Tote — Nuit",
+    price: "₹6,499",
+    href: "#",
+    image: "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1",
+  },
+  {
+    id: 2,
+    name: "Amora Saddle — Champagne",
+    price: "₹5,299",
+    href: "#",
+    image: "https://images.unsplash.com/photo-1520975912457-6c7b3f0f5f8b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2",
+  },
+  {
+    id: 3,
+    name: "Noor Clutch — Pearl",
+    price: "₹3,999",
+    href: "#",
+    image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3",
+  },
+  {
+    id: 4,
+    name: "Élan Crossbody — Midnight",
+    price: "₹4,799",
+    href: "#",
+    image: "https://images.unsplash.com/photo-1503342452485-86f7e8b5f77e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4",
+  },
+];
+
+export default function BellacarryLuxury() {
+  return (
+    <div className="min-h-screen bg-[#FBF7F3] text-[#0B1320] antialiased">
+      <header className="bg-transparent">
+        <div className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+          <a href="#" className="flex items-center gap-3">
+            {/* Monogram logo: B inside rounded square with subtle gold gradient */}
+            <div className="w-12 h-12 rounded-md flex items-center justify-center" style={{background: 'linear-gradient(135deg,#D4AF37, #F3D486)'}}>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                <path d="M6 4h6a3 3 0 0 1 0 6H6V4zM6 10h7a3 3 0 0 1 0 6H6v-6z" fill="#081226" />
+              </svg>
+            </div>
+
+            <div>
+              <h1 className="text-xl font-serif tracking-wide">BellaCarry</h1>
+              <p className="text-xs text-[#596270]">Luxury Handbags • bellacarry.com</p>
+            </div>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#22303f]">
+            <a href="#products" className="hover:text-[#B9832D]">Collection</a>
+            <a href="#about" className="hover:text-[#B9832D]">Our Story</a>
+            <a href="#contact" className="hover:text-[#B9832D]">Contact</a>
+            <button className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#E9E4DF] shadow-sm text-sm bg-white"> 
+              <ShoppingBag size={16} /> Shop
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        {/* HERO */}
+        <section className="bg-[#FBF7F3]">
+          <div className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <motion.h2 initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6 }} className="text-5xl font-serif font-bold leading-tight">
+                Timeless elegance — Handcrafted for the modern connoisseur
+              </motion.h2>
+
+              <p className="mt-6 text-[#55656f] max-w-xl">BellaCarry blends classic techniques with contemporary silhouettes. Discover limited-edition pieces crafted from responsibly sourced materials and finished with artisanal detail.</p>
+
+              <div className="mt-8 flex gap-4">
+                <a href="#products" className="inline-block px-6 py-3 rounded-md bg-[#0B1320] text-white font-medium shadow hover:opacity-90">Explore Collection</a>
+                <a href="#about" className="inline-block px-6 py-3 rounded-md border border-[#E9E4DF] bg-white text-sm">Our Heritage</a>
+              </div>
+
+              <div className="mt-10 flex gap-8 text-sm text-[#6b7780]">
+                <div>
+                  <div className="font-semibold">Limited Editions</div>
+                  <div className="text-xs">Hand-numbered pieces</div>
+                </div>
+                <div>
+                  <div className="font-semibold">Free White-Glove Delivery</div>
+                  <div className="text-xs">Across India</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="order-first md:order-last">
+              <div className="rounded-2xl shadow-2xl overflow-hidden border" style={{borderColor: '#EDE7E2'}}>
+                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55f0b?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=8" alt="BellaCarry hero" className="w-full h-[520px] object-cover" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* COLLECTION */}
+        <section id="products" className="max-w-6xl mx-auto px-6 py-16">
+          <div className="flex items-center justify-between">
+            <h3 className="text-2xl font-serif font-semibold">Featured Collection</h3>
+            <a href="#" className="text-sm text-[#B9832D]">View All</a>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {products.map((p) => (
+              <article key={p.id} className="bg-white rounded-xl overflow-hidden shadow-md border">
+                <div className="relative">
+                  <img src={p.image} alt={p.name} className="w-full h-56 object-cover" />
+                  <div className="absolute top-3 right-3 bg-white/80 backdrop-blur rounded-full p-2">
+                    <button aria-label="favourite" className="p-1 rounded-md">
+                      <Heart size={16} />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="p-4">
+                  <h4 className="font-serif font-medium text-lg">{p.name}</h4>
+                  <p className="mt-2 text-sm text-[#6b7780]">{p.price}</p>
+
+                  <div className="mt-4 flex gap-3">
+                    <a href={p.href} className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-[#EDE7E2] bg-white text-sm">View</a>
+                    <button className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-[#B9832D] text-white">Add</button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="bg-white border-t py-16">
+          <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <h3 className="text-2xl font-serif font-semibold">Our Craft</h3>
+              <p className="mt-4 text-[#55656f]">At BellaCarry, every piece is the result of slow craftsmanship. We collaborate with master artisans to source premium hides, fine hardware, and hand-stitched finishing. Our approach is thoughtful — design that endures.</p>
+
+              <ul className="mt-6 space-y-3 text-[#55656f]">
+                <li>• Ethically sourced leathers and certified suppliers</li>
+                <li>• Limited-run collections to reduce waste</li>
+                <li>• Complimentary lifetime repair for select lines</li>
+              </ul>
+
+              <div className="mt-6">
+                <a href="#contact" className="inline-block px-6 py-3 rounded-md bg-[#0B1320] text-white">Request a Consultation</a>
+              </div>
+            </div>
+
+            <div>
+              <div className="grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1520975912457-6c7b3f0f5f8b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9" alt="craft" className="w-full h-44 object-cover rounded-lg" />
+                <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=10" alt="craft2" className="w-full h-44 object-cover rounded-lg" />
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=11" alt="material" className="w-full h-44 object-cover rounded-lg" />
+                <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=12" alt="finish" className="w-full h-44 object-cover rounded-lg" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* NEWSLETTER & CONTACT */}
+        <section className="max-w-6xl mx-auto px-6 py-16">
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-[#F8F5F2] p-8 rounded-lg border">
+              <h4 className="text-xl font-serif font-semibold">Become an Insider</h4>
+              <p className="mt-2 text-[#55656f]">Early access to limited editions, private previews and bespoke services.</p>
+
+              <form className="mt-4 flex gap-2" onSubmit={(e) => e.preventDefault()}>
+                <input aria-label="email" type="email" placeholder="Your email" className="flex-1 px-4 py-3 rounded-md border" />
+                <button className="px-4 py-3 rounded-md bg-[#0B1320] text-white">Join</button>
+              </form>
+            </div>
+
+            <div id="contact" className="bg-white border p-8 rounded-lg">
+              <h4 className="text-xl font-serif font-semibold">Contact</h4>
+              <p className="mt-2 text-[#55656f]">For private orders, collaborations or press, reach out to us.</p>
+
+              <form className="mt-4 space-y-3" onSubmit={(e) => e.preventDefault()}>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <input type="text" placeholder="Your name" className="px-4 py-3 rounded-md border w-full" />
+                  <input type="email" placeholder="Email" className="px-4 py-3 rounded-md border w-full" />
+                </div>
+                <input type="text" placeholder="Subject" className="px-4 py-3 rounded-md border w-full" />
+                <textarea placeholder="Message" className="px-4 py-3 rounded-md border w-full h-28"></textarea>
+
+                <div className="flex items-center gap-3">
+                  <button className="px-4 py-3 rounded-md bg-[#0B1320] text-white">Send Message</button>
+                  <a href="mailto:hello@bellacarry.com" className="text-sm text-[#B9832D] inline-flex items-center gap-2"><Mail size={16} /> hello@bellacarry.com</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-transparent border-t mt-12">
+        <div className="max-w-6xl mx-auto px-6 py-8 grid sm:grid-cols-3 gap-6">
+          <div>
+            <h5 className="font-serif font-semibold">BellaCarry</h5>
+            <p className="mt-2 text-sm text-[#6b7780]">Luxury handbags • bellacarry.com</p>
+          </div>
+
+          <div>
+            <h6 className="font-medium">Customer Care</h6>
+            <ul className="mt-2 text-sm text-[#6b7780] space-y-1">
+              <li>Shipping & Returns</li>
+              <li>Repairs</li>
+              <li>FAQs</li>
+            </ul>
+          </div>
+
+          <div>
+            <h6 className="font-medium">Contact</h6>
+            <p className="text-sm text-[#6b7780] flex items-center gap-2"><Phone size={14} /> +91 98765 43210</p>
+            <p className="text-sm text-[#6b7780] flex items-center gap-2 mt-2"><Mail size={14} /> hello@bellacarry.com</p>
+          </div>
+        </div>
+
+        <div className="border-t mt-4">
+          <div className="max-w-6xl mx-auto px-6 py-4 text-sm text-[#8a95a0] flex items-center justify-between"> 
+            <div>© {new Date().getFullYear()} BellaCarry. All rights reserved.</div>
+            <div>Designed with care.</div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+/*
+Deployment / next steps:
+1. This is a single-file React component. To deploy quickly:
+   - Create a new project using Vite (React + Tailwind) or Next.js.
+   - Place this component as the main app (e.g., src/App.jsx) and ensure TailwindCSS is configured.
+2. Include a luxury serif font in your index.html, for example:
+   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+   Then add: .font-serif { font-family: 'Playfair Display', serif; }
+3. Replace placeholder images with your product photos (ideally 1200×800 px), update prices and links.
+4. For contact/newsletter forms, integrate an email provider (Formspree, SendGrid, ConvertKit) or a simple backend API.
+5. To deploy with custom domain bellacarry.com:
+   - Use Vercel or Netlify, connect the GitHub repo and set the custom domain.
+   - Add DNS A/CNAME records as provided by the host and enable HTTPS.
+*/
